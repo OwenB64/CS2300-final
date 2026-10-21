@@ -1,0 +1,1 @@
+B25071 is the primary dataset because it directly measures median gross rent as a percentage of household income. The other datasets support the analysis by comparing rent levels, renter incomes, and the distribution of rent burden among renters in Columbia, Springfield, and Jefferson City.
