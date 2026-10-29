@@ -1,4 +1,3 @@
-A renter household is cost-burdened when it spends 30% or more of its household income on gross rent. A household is severely cost-burdened when it spends 50% or more.
+# Cost-Burdened
 
-
-Cost-burden rate = (Total Percent Burdened) / (Total Households - Not Computed)
+A renter household is cost-burdened when gross rent is at least 30% of household income and severely burdened at 50% or more; this project's estimated burden rate is households in the 30%+ categories divided by renter households with a computed rent-to-income ratio, multiplied by 100.

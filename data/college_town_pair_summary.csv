@@ -1,0 +1,9 @@
+pair,comparison_number,college_town,neighboring_city,student_share_difference_pp,median_rent_income_difference_pp,cost_burden_difference_pp
+Athens area,1.0,Athens-Clarke County unified government (balance),Watkinsville,17.38,13.5,34.44
+Athens area,2.0,Athens-Clarke County unified government (balance),Winterville,20.76,4.2,-0.46
+Auburn area,1.0,Auburn,Opelika,26.88,5.6,4.91
+Auburn area,2.0,Auburn,Tuskegee,-2.68,8.8,11.04
+Blacksburg area,1.0,Blacksburg,Christiansburg,47.19,17.6,23.94
+Blacksburg area,2.0,Blacksburg,Radford,16.88,11.2,8.35
+Manhattan area,1.0,Manhattan,Junction City,26.78,5.8,15.33
+Manhattan area,2.0,Manhattan,Wamego,29.98,9.6,22.77

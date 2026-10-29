@@ -1,1 +1,3 @@
-B25071 is the primary dataset because it directly measures median gross rent as a percentage of household income. The other datasets support the analysis by comparing rent levels, renter incomes, and the distribution of rent burden among renters in Columbia, Springfield, and Jefferson City.
+# Datasets Explained
+
+The active source is data/college_town_comparisons.csv, which combines the 2024 ACS five-year population, resident enrollment, median rent-to-income, and rent-burden measures for four college towns, two neighbors per town, and the original Missouri context; code/analyze_college_towns.py creates the derived and paired summaries. Older Missouri tables are retained in data/archive: B71 is represented in the current file, and the B70 categories used for the current burden rate are included, while B64 (median rent), B119 (income by tenure), B70 categories below 30%, and B74 (burden by income) contain additional data not used in the current hypothesis.

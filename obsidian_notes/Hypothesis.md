@@ -1,1 +1,3 @@
-Renters in Columbia, Missouri, pay a higher percentage of their income toward housing than renters in Springfield and Jefferson City, Missouri.
+# Hypothesis
+
+In the Missouri context, Columbia has the highest median rent-to-income estimate (30.6%, versus 29.4% in Springfield and 24.2% in Jefferson City), though its margin-of-error range overlaps Springfield's. Across four selected college towns and eight nearby comparisons, higher resident-student share tends to coincide with higher rent burden: average student share is 36.22% versus 13.32%, median rent-to-income is 37.50% versus 27.96%, and derived burden is 58.94% versus 43.90%; college-town rent-to-income is higher in all eight pairs, with student share and burden higher in seven. This is an exploratory association, not a national or causal conclusion, especially because two comparison cities also have universities and some samples are small.
