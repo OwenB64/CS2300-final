@@ -1,7 +1,10 @@
+from pathlib import Path
+
 import pandas as pd
 
-# Read the source data and calculate the student measures.
-data = pd.read_csv("data/college_town_comparisons.csv")
+# Find the data folder next to this script's project folder.
+data_folder = Path(__file__).resolve().parent.parent / "data"
+data = pd.read_csv(data_folder / "college_town_comparisons.csv")
 data["college_enrolled_residents_estimate"] = (
     data["college_undergrad_residents"] + data["graduate_professional_residents"]
 )
@@ -24,7 +27,7 @@ data["rent_cost_burdened_share_pct"] = (
     100 * data["rent_burdened_renter_estimate"]
     / data["renter_households_with_computed_ratio"]
 ).round(2)
-data.to_csv("data/college_town_comparisons_derived.csv", index=False)
+data.to_csv(data_folder / "college_town_comparisons_derived.csv", index=False)
 
 # Make one table of college towns and one of nearby cities.
 towns = data.loc[
@@ -64,7 +67,7 @@ comparisons = comparisons[
      "student_share_difference_pp", "median_rent_income_difference_pp",
      "cost_burden_difference_pp"]
 ].sort_values(["pair", "comparison_number"])
-comparisons.to_csv("data/college_town_pair_summary.csv", index=False)
+comparisons.to_csv(data_folder / "college_town_pair_summary.csv", index=False)
 
 # Print averages for the four college towns and eight comparison cities.
 print("Average resident-student share:")
