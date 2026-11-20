@@ -16,3 +16,7 @@ Desktop.ini
 
 # Class notes stay local and are not part of this repository
 class_notes/
+
+# Raw Census Reporter downloads (re-created by code/build_state_dataset.py)
+data/census_reporter_cache/
+data/map_cache/
