@@ -48,15 +48,15 @@ Doing that for all 50 states gives the 150-row dataset that every phase-two char
 
 ## Slide 7: Locally, student-heavy towns have more burdened renters
 
-This scatterplot shows the twelve local places. The horizontal axis is resident student share — the percent of the population enrolled in college. The vertical axis is the percent of renter households that are cost-burdened. Teal dots are the four college towns; amber dots are the nearby cities.
+This scatterplot shows the twelve local places. The horizontal axis is resident student share — the percent of the population enrolled in college. The vertical axis is the percent of renter households that are cost-burdened. Color shows the type of place: teal for the four college towns, amber for the nearby cities. Shape shows the area, so each college town shares its shape with the two nearby cities it is compared with: circles for Auburn, squares for Athens, triangles for Manhattan, and diamonds for Blacksburg.
 
 All four college towns sit near the top of the chart, above 50% burdened, while most nearby cities sit lower and further left. On average, about 36% of college-town residents are students compared with about 13% in the nearby cities, and about 59% of college-town renters are cost-burdened compared with about 44% nearby.
 
-Two caveats: Tuskegee and Radford, the amber dots with high student share, are also university towns, and Winterville's renter sample is very small, which is why it sits unusually high. Still, this first look supports prediction one. (~1 min)
+Two caveats: Tuskegee and Radford, the amber circle and diamond with high student share, are also university towns, and Winterville's renter sample is very small, which is why it sits unusually high. Still, this first look supports prediction one. (~1 min)
 
 ## Slide 8: Bigger local towns look more burdened, but size and college status overlap
 
-Here the horizontal axis is total population in thousands, and the vertical axis is still the percent of renters who are cost-burdened.
+Here the horizontal axis is total population in thousands, and the vertical axis is still the percent of renters who are cost-burdened. The colors and shapes are the same as on the last slide.
 
 At first glance this seems to support prediction two: the bigger places — Athens, Auburn, Manhattan, Blacksburg — have higher burden, and the correlation is about 0.53. But notice that the four biggest places are exactly the four college towns. In this small local sample, being larger and being a college town are the same thing, so we can't tell which one is driving burden.
 
@@ -144,11 +144,11 @@ This supports the hypothesis and shows the college-town effect isn't only about 
 
 ## Slide 17: State by state: big gaps at the top, near-ties at the bottom
 
-This dumbbell chart shows every state's three places on one line. The blue circle is the college town, the orange square is the similar-size city, and the green triangle is the largest city. The horizontal axis is the percent of renters who are cost-burdened. States are sorted so the biggest college-town gaps are at the top.
+This dumbbell chart shows the two ends of our state ranking: the ten states where the college town's gap over its similar-size city is largest, at the top, and the ten where it is smallest, at the bottom. The 30 states in between are on the appendix slide at the end. On each line, the blue circle is the college town, the orange square is the similar-size city, and the green triangle is the largest city. The horizontal axis is the percent of renters who are cost-burdened, and the number on the right is the gap in percentage points.
 
 At the top, the gaps are huge. Newark, Delaware, home of the University of Delaware, is about 41 points more burdened than Middletown. Storrs, Connecticut is 28 points above Greenwich, and Athens, Ohio is 25 points above Maple Heights.
 
-At the bottom, the three marks are close together, and in the last eight rows the orange square is to the right — those are the eight exception states, like New Brunswick, New Jersey.
+At the bottom, the three marks are close together. Florida and Washington are near ties, and in the last eight rows the gap turns negative, shown in blue — those are the eight exception states, like New Brunswick, New Jersey.
 
 Overall, the blue dot is the rightmost mark in most rows, which supports the hypothesis — but it also shows the size of the effect varies a lot from state to state. (~1 min)
 
@@ -163,3 +163,13 @@ Prediction two — bigger places mean more burden — did not hold up. Once we c
 There are important limits. Most importantly, the Census burden measure includes student renters, and students often report very low incomes, which pushes the burden rate up. So we can't say for sure that non-student renters are the ones being squeezed — that would need household-level microdata. The places were also hand-selected, we didn't combine margins of error, and all of this is correlation, not causation.
 
 A good next step would be to use ACS microdata to remove student households and see whether the gap remains. Thank you — we're happy to take questions. (~1.5 min)
+
+## Slide 19: References
+
+These are the sources behind the project. All of the data comes from the U.S. Census Bureau's American Community Survey, the 2020 to 2024 five-year estimates — four tables covering population, school enrollment, and rent as a share of income. We downloaded those tables through the Census Reporter API. The 30-percent cost-burden threshold is HUD's standard definition.
+
+For the maps, place coordinates come from the Census Bureau's 2024 Gazetteer files and the state outlines come from the us-atlas boundary files. All the cleaning, analysis, and charts were done in Python with pandas and matplotlib. (~30 sec)
+
+## Slide 20: Appendix: all 50 states, ranked by gap
+
+Backup slide — we don't present this one. It is the full ranking of all 50 states, the same chart as slide 17 split into two columns of 25, so we can pull it up if someone asks about a specific state. Ranks 1 to 42 have a positive gap; ranks 43 to 50 are the eight exception states.

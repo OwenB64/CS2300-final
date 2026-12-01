@@ -12,6 +12,7 @@ estimate correlation.
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import pandas as pd
 
 
@@ -34,6 +35,20 @@ ROLE_LABELS = {
 ROLE_COLORS = {
     "college_town": COLLEGE_TOWN_COLOR,
     "neighboring_city": NEARBY_CITY_COLOR,
+}
+# One marker shape per college-town area, shared by the town and its two
+# nearby cities so readers can see which places are compared.
+PAIR_MARKERS = {
+    "Auburn area": "o",
+    "Athens area": "s",
+    "Manhattan area": "^",
+    "Blacksburg area": "D",
+}
+PAIR_LABELS = {
+    "Auburn area": "Auburn, AL area",
+    "Athens area": "Athens, GA area",
+    "Manhattan area": "Manhattan, KS area",
+    "Blacksburg area": "Blacksburg, VA area",
 }
 
 
@@ -86,18 +101,21 @@ def make_scatter_plot(
     """Plot one note-specified measure against renter cost burden."""
     figure, ax = plt.subplots(figsize=(10, 6.5))
 
-    for role in ("college_town", "neighboring_city"):
-        group = places.loc[places["role"] == role]
-        ax.scatter(
-            group[x_column] / x_scale,
-            group["rent_cost_burdened_share_pct"],
-            label=ROLE_LABELS[role],
-            color=ROLE_COLORS[role],
-            s=58,
-            edgecolors="white",
-            linewidths=0.8,
-            zorder=3,
-        )
+    # Shape = which college-town area (a town and its two nearby cities);
+    # color = college town vs. nearby city.
+    for pair, marker in PAIR_MARKERS.items():
+        for role in ("college_town", "neighboring_city"):
+            group = places.loc[(places["pair"] == pair) & (places["role"] == role)]
+            ax.scatter(
+                group[x_column] / x_scale,
+                group["rent_cost_burdened_share_pct"],
+                marker=marker,
+                color=ROLE_COLORS[role],
+                s=95,
+                edgecolors="white",
+                linewidths=0.8,
+                zorder=3,
+            )
 
     label_places = places.copy()
     label_places["plot_x"] = label_places[x_column] / x_scale
@@ -118,7 +136,21 @@ def make_scatter_plot(
     ax.set_title(title, loc="left", color=TEXT_COLOR, fontsize=13, fontweight="bold")
     ax.set_xlabel(x_label)
     ax.set_ylabel("Renter households paying 30% or more of income (%)")
-    ax.legend(frameon=False, loc="best")
+    color_handles = [
+        Line2D([], [], linestyle="", marker="o", markersize=9, color=ROLE_COLORS[role],
+               label=ROLE_LABELS[role])
+        for role in ("college_town", "neighboring_city")
+    ]
+    shape_handles = [
+        Line2D([], [], linestyle="", marker=marker, markersize=9, color="#7A8A94",
+               label=PAIR_LABELS[pair])
+        for pair, marker in PAIR_MARKERS.items()
+    ]
+    color_legend = ax.legend(handles=color_handles, title="Color", frameon=False,
+                             loc="lower right", bbox_to_anchor=(1.0, 0.0))
+    ax.add_artist(color_legend)
+    ax.legend(handles=shape_handles, title="Shape = area", frameon=False,
+              loc="lower right", bbox_to_anchor=(0.80, 0.0))
     ax.grid(axis="both", color=GRID_COLOR, linewidth=0.8)
     ax.set_axisbelow(True)
     if x_limit is not None:

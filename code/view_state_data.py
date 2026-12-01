@@ -300,6 +300,111 @@ def dumbbell(summary, output):
     plt.close(figure)
 
 
+def dumbbell_top_bottom(summary, output, keep: int = 10):
+    """Slide-sized dumbbell: only the `keep` largest and `keep` smallest gaps.
+
+    The full 50-row chart (dumbbell) is too tall to read on a 16:9 slide; this
+    version shows the two ends of the ranking with a divider for the middle.
+    """
+    gap_column = "town_minus_similar_cost_burdened_pp"
+    ranked = summary.sort_values(gap_column).reset_index(drop=True)
+    bottom, top = ranked.head(keep), ranked.tail(keep)
+    hidden = len(ranked) - 2 * keep
+    # Bottom group at y = 0..keep-1, a one-row gap for the divider, then the top group.
+    rows = pd.concat([bottom.assign(y=range(keep)),
+                      top.assign(y=range(keep + 1, 2 * keep + 1))])
+
+    figure, ax = plt.subplots(figsize=(8, 5.9))
+    columns = {"college_town": "town_cost_burdened_pct", "similar_size_city": "similar_cost_burdened_pct",
+               "largest_city": "largest_cost_burdened_pct"}
+    for row in rows.itertuples():
+        values = [getattr(row, c) for c in columns.values()]
+        ax.plot([min(values), max(values)], [row.y, row.y], color=GRID, linewidth=2.5, zorder=1)
+    for role, column in columns.items():
+        label, color, marker = ROLES[role]
+        ax.scatter(rows[column], rows["y"], s=55, color=color, marker=marker,
+                   edgecolors=SURFACE, linewidths=0.8, label=label, zorder=3)
+
+    labels = [f"{r.state} ({r.town_city.split(' unified')[0]})" for r in rows.itertuples()]
+    ax.set_yticks(rows["y"], labels, fontsize=10.5)
+    ax.set_ylim(-0.7, 2 * keep + 0.7)
+    ax.set_xlim(20, 100)  # room on the right for the gap column
+    ax.set_xticks(range(20, 91, 10))
+
+    # Gap column on the right, red when the college town is more burdened.
+    ax.text(1.0, 2 * keep + 0.9, "Gap (pts)", transform=ax.get_yaxis_transform(),
+            ha="right", va="bottom", fontsize=9.5, color=TEXT_MUTED, fontweight="bold")
+    for row in rows.itertuples():
+        gap = getattr(row, gap_column)
+        ax.text(1.0, row.y, f"{gap + 1e-9:+.1f}", transform=ax.get_yaxis_transform(), ha="right", va="center",
+                fontsize=10.5, fontweight="bold", color="#a32b2b" if gap >= 0 else "#104281")
+
+    ax.axhline(keep, color=GRID, linewidth=1, linestyle=(0, (4, 3)))
+    ax.text(55, keep, f"  {hidden} states in between (see appendix)  ", ha="center", va="center",
+            fontsize=9.5, color=TEXT_MUTED, style="italic", backgroundcolor=SURFACE)
+
+    ax.set_xlabel("Renter households paying 30%+ of income (%)", fontsize=10)
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, fontsize=10,
+              handletextpad=0.3, columnspacing=1.2, borderaxespad=0.2)
+    figure.tight_layout(rect=(0, 0.02, 1, 1))
+    figure.text(0.01, 0.01, "Source: U.S. Census Bureau, 2024 ACS five-year estimates (2020–2024), via Census Reporter.",
+                fontsize=8, color=TEXT_MUTED)
+    figure.savefig(output, dpi=200)
+    plt.close(figure)
+
+
+def dumbbell_two_column(summary, output):
+    """All 50 states as two side-by-side 25-row panels, sized for a 16:9 appendix slide."""
+    gap_column = "town_minus_similar_cost_burdened_pp"
+    ranked = summary.sort_values(gap_column, ascending=False).reset_index(drop=True)
+    half = (len(ranked) + 1) // 2
+    columns = {"college_town": "town_cost_burdened_pct", "similar_size_city": "similar_cost_burdened_pct",
+               "largest_city": "largest_cost_burdened_pct"}
+
+    figure, axes = plt.subplots(1, 2, figsize=(13, 6.45), sharex=True)
+    for panel, (ax, start) in enumerate(zip(axes, (0, half))):
+        rows = ranked.iloc[start:start + half].copy()
+        rows["y"] = range(len(rows) - 1, -1, -1)  # rank 1 at the top
+        for row in rows.itertuples():
+            values = [getattr(row, c) for c in columns.values()]
+            ax.plot([min(values), max(values)], [row.y, row.y], color=GRID, linewidth=2, zorder=1)
+        for role, column in columns.items():
+            label, color, marker = ROLES[role]
+            ax.scatter(rows[column], rows["y"], s=32, color=color, marker=marker,
+                       edgecolors=SURFACE, linewidths=0.6, label=label, zorder=3)
+        ax.set_yticks(rows["y"], [f"{i}. {r.state} ({r.town_city.split(' unified')[0]})"
+                                  for i, r in zip(range(start + 1, start + half + 1), rows.itertuples())],
+                      fontsize=8.5)
+        for row in rows.itertuples():
+            gap = getattr(row, gap_column)
+            ax.text(1.0, row.y, f"{gap + 1e-9:+.1f}", transform=ax.get_yaxis_transform(), ha="right",
+                    va="center", fontsize=8.5, fontweight="bold", color="#a32b2b" if gap >= 0 else "#104281")
+        ax.text(1.0, len(rows) - 0.2, "Gap (pts)", transform=ax.get_yaxis_transform(), ha="right",
+                va="bottom", fontsize=8.5, color=TEXT_MUTED, fontweight="bold")
+        ax.set_ylim(-0.7, len(rows) - 0.3)
+        ax.set_xlim(20, 100)
+        ax.set_xticks(range(20, 91, 10))
+        ax.set_xlabel("Renter households paying 30%+ of income (%)", fontsize=9)
+        ax.grid(axis="x", color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        if panel == 0:
+            ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.02), ncol=3, fontsize=9,
+                      handletextpad=0.3, columnspacing=1.2, borderaxespad=0)
+    figure.tight_layout(rect=(0, 0.03, 1, 1), w_pad=3)
+    figure.text(0.01, 0.01, SOURCE + " Ranked by college town minus similar-size city.",
+                fontsize=8, color=TEXT_MUTED)
+    figure.savefig(output, dpi=200)
+    plt.close(figure)
+
+
 def main() -> None:
     places = pd.read_csv(DATA_FOLDER / "state_city_comparisons_derived.csv")
     summary = pd.read_csv(DATA_FOLDER / "state_city_pair_summary.csv")
@@ -369,6 +474,8 @@ def main() -> None:
     )
     strip_by_role(places, path("strip_burden_by_role.png"))
     dumbbell(summary, path("dumbbell_state_burden.png"))
+    dumbbell_top_bottom(summary, path("dumbbell_state_burden_top_bottom.png"))
+    dumbbell_two_column(summary, path("dumbbell_state_burden_all_two_column.png"))
 
     for graph in saved:
         print(f"Saved {graph.relative_to(PROJECT_FOLDER)}")
