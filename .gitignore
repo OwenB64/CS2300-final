@@ -20,3 +20,6 @@ class_notes/
 # Raw Census Reporter downloads (re-created by code/build_state_dataset.py)
 data/census_reporter_cache/
 data/map_cache/
+
+# Generated submission zip
+CS2300_Final_Submission.zip
