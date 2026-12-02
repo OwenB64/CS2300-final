@@ -1,0 +1,6 @@
+USPS	GEOID	ANSICODE	NAME	LSAD	FUNCSTAT	ALAND	AWATER	ALAND_SQMI	AWATER_SQMI	INTPTLAT	INTPTLONG                                                                                                 
+AL	0100100	02582661	Abanda CDP	57	S	7764032	34284	2.998	0.013	33.091627	-85.527029                                                                                                                      
+AL	0100124	02403054	Abbeville city	25	A	40255361	107642	15.543	0.042	31.564706	-85.259121                                                                                                               
+AL	0100460	02403063	Adamsville city	25	A	67897213	540470	26.215	0.209	33.602315	-86.971527                                                                                                              
+AL	0100484	02405123	Addison town	43	A	9753875	82835	3.766	0.032	34.202681	-87.178004                                                                                                                    
+AL	0100676	02405125	Akron town	43	A	1776165	13849	0.686	0.005	32.879066	-87.740899                                                                                                                      
